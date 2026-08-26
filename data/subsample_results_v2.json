@@ -1,0 +1,45 @@
+{
+  "_description": "Scale-matched sampling-design experiment (Section 4.10), corrected design.",
+  "_design": "Three week-stratified arms at matched n=4,000, five independent draws each. Target: events_violent, horizon h=2. Metric: AUC-PR. Fixed random-forest estimator (no max-over-models selection).",
+  "_corrections_from_pilot": [
+    "Fixed single estimator instead of max over four models, which is biased upward by an amount growing with noise.",
+    "All three arms subsampled so every arm carries a variability estimate.",
+    "n lowered to 4,000, giving 33-72% sampling fractions instead of 86%."
+  ],
+  "_harness_check": {
+    "acled_only_aucpr": 0.771,
+    "persistence_aucpr": 0.740,
+    "invariance_spread": 0.0000,
+    "note": "ACLED-only uses no corpus-derived features, so it must be identical across all arms and seeds. Observed spread 0.0000 confirms harness correctness."
+  },
+  "config": {"n": 4000, "seeds": 5, "horizon": 2, "primary": "RandForest"},
+  "summary": {
+    "A_wave1":  {"composition": "sweep-dominated",
+                 "hybrid": 0.8289, "hybrid_sd": 0.0242,
+                 "delta": 0.0582,  "delta_sd": 0.0242},
+    "C_full":   {"composition": "mixed",
+                 "hybrid": 0.8076, "hybrid_sd": 0.0464,
+                 "delta": 0.0369,  "delta_sd": 0.0464},
+    "B_wave2":  {"composition": "event-anchored",
+                 "hybrid": 0.7168, "hybrid_sd": 0.0126,
+                 "delta": -0.0539, "delta_sd": 0.0126}
+  },
+  "per_model_delta": {
+    "LogReg":     {"A_wave1": 0.0525, "C_full": 0.0031, "B_wave2": -0.0241},
+    "RandForest": {"A_wave1": 0.0582, "C_full": 0.0369, "B_wave2": -0.0539},
+    "GradBoost":  {"A_wave1": 0.0676, "C_full": 0.0280, "B_wave2": -0.0250},
+    "MLP":        {"A_wave1": 0.0287, "C_full": 0.0021, "B_wave2": -0.0533}
+  },
+  "findings": {
+    "strategy_gap_A_minus_B": 0.1121,
+    "pooled_sd": 0.0193,
+    "standardised_effect_sd": 5.8,
+    "models_agreeing_on_sign": "4/4",
+    "monotone_ordering": "sweep (+0.058) > mixed (+0.037) > event-anchored (-0.054)",
+    "full_corpus_reference": {"n": 12003, "delta": 0.000},
+    "scale_effect_C_to_full": -0.037,
+    "composition_weighted_prediction": -0.002,
+    "observed_full": 0.000,
+    "interpretation": "The positive sweep stratum and negative event-anchored stratum cancel almost exactly, accounting for the headline null against event-history-only models. The event-anchored arm falls below the persistence baseline (0.717 vs 0.740), indicating it degrades rather than merely fails to help."
+  }
+}

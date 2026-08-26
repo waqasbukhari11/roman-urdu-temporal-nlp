@@ -1,0 +1,7 @@
+{
+  "_description": "Layer-1 RUHSOLD classifier performance, Section 4.1. Reproduced from a clean environment.",
+  "task1_LR":        {"macro_f1": 0.8981, "accuracy": 0.8987},
+  "task1_LinearSVC": {"macro_f1": 0.8961, "accuracy": 0.8967},
+  "task1_RF":        {"macro_f1": 0.9084, "accuracy": 0.9091},
+  "task2_LR":        {"macro_f1": 0.7133, "accuracy": 0.7968}
+}
