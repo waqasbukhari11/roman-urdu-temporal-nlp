@@ -1,0 +1,9 @@
+roman_urdu_comments_2021_2024.csv
+pakistan_2021_2024.csv
+ruhsold/
+classifiers.joblib
+*.joblib
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
